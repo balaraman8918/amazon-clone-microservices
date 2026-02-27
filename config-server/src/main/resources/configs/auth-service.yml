@@ -1,0 +1,26 @@
+server:
+  port: 8081
+
+spring:
+  data:
+    mongodb:
+      uri: ${MONGODB_AUTH_URI:mongodb://localhost:27021/amazon_auth}
+
+jwt:
+  secret: ${JWT_SECRET:amazon_clone_jwt_secret_key_2024_change_in_production}
+  expiration: 604800000
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus,metrics
+  metrics:
+    tags:
+      application: auth-service
+  tracing:
+    sampling:
+      probability: 1.0
+  zipkin:
+    tracing:
+      endpoint: ${ZIPKIN_URL:http://localhost:9411}/api/v2/spans
